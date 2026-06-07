@@ -53,7 +53,7 @@ This application uses the **ValueSERP API** to fetch search results.
 ### Step 1 — Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/serp-search-tool.git
+git clone https://github.com/Shubham7080/web_scrapping_app.git
 ```
 
 ```bash
