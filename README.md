@@ -20,19 +20,19 @@ A Laravel application that allows users to search multiple keywords at once, vie
 
 Make sure you have the following installed on your machine before starting:
 
-| Tool | Version | Download |
-|---|---|---|
-| PHP | 8.3+ | https://www.php.net/downloads |
-| Composer | Latest | https://getcomposer.org/download |
-| Node.js & NPM | 18+ | https://nodejs.org |
-| Git | Latest | https://git-scm.com |
+| Tool | Version | Required | Download |
+|---|---|---|---|
+| PHP | 8.3+ | Yes | https://www.php.net/downloads |
+| Composer | Latest | Yes | https://getcomposer.org/download |
+| Git | Latest | Yes | https://git-scm.com |
+| Node.js & NPM | 18+ | Optional | https://nodejs.org |
 
-> **Verify your installations** by running these commands in your terminal:
+> Node.js is only needed if you want to modify or rebuild frontend assets. The application works without it.
+
+> **Verify your required installations** by running:
 > ```bash
 > php -v
 > composer -v
-> node -v
-> npm -v
 > ```
 
 ---
@@ -44,7 +44,7 @@ This application uses the **ValueSERP API** to fetch search results.
 1. Go to [https://www.valueserp.com](https://www.valueserp.com)
 2. Sign up for a free account
 3. Copy your API key from the dashboard
-4. You will need this key in **Step 5** below
+4. You will need this key in **Step 4** below
 
 ---
 
@@ -53,10 +53,7 @@ This application uses the **ValueSERP API** to fetch search results.
 ### Step 1 — Clone the Repository
 
 ```bash
-git clone https://github.com/Shubham7080/web_scrapping_app.git
-```
-
-```bash
+git clone https://github.com/Shubham7080/serp-search-tool.git
 cd serp-search-tool
 ```
 
@@ -66,23 +63,14 @@ cd serp-search-tool
 composer install
 ```
 
-### Step 3 — Install Node Dependencies
-
-```bash
-npm install
-```
-
-### Step 4 — Create Environment File
+### Step 3 — Create Environment File
 
 ```bash
 cp .env.example .env
-```
-
-```bash
 php artisan key:generate
 ```
 
-### Step 5 — Add Your API Key
+### Step 4 — Add Your API Key
 
 Open the `.env` file in any text editor and find this line:
 
@@ -90,7 +78,7 @@ Open the `.env` file in any text editor and find this line:
 VALUESERP_API_KEY=your_api_key_here
 ```
 
-Replace `your_api_key_here` with the API key you copied from ValueSERP dashboard:
+Replace `your_api_key_here` with the API key you copied from the ValueSERP dashboard:
 
 ```
 VALUESERP_API_KEY=paste_your_key_here
@@ -98,13 +86,7 @@ VALUESERP_API_KEY=paste_your_key_here
 
 Save the file.
 
-### Step 6 — Build Frontend Assets
-
-```bash
-npm run build
-```
-
-### Step 7 — Start the Application
+### Step 5 — Start the Application
 
 ```bash
 php artisan serve
@@ -150,21 +132,21 @@ http://127.0.0.1:8000
 
 ```
 app/
-├── Constants/Messages.php          — all user-facing messages
+├── Constants/Messages.php               — all user-facing messages
 ├── Http/Controllers/SerpController.php  — main controller
 config/
-├── serp.php                        — max/min query settings
-├── services.php                    — API key config
+├── serp.php                             — max/min query settings
+├── services.php                         — API key config
 public/
-├── css/serp.css                    — all styles
-├── js/serp-search.js               — search form logic
-├── js/serp-results.js              — DataTable logic
+├── css/serp.css                         — all styles
+├── js/serp-search.js                    — search form logic
+├── js/serp-results.js                   — DataTable logic
 resources/views/
-├── layouts/app.blade.php           — master layout
-├── serp/index.blade.php            — search form page
-├── serp/results.blade.php          — results page
+├── layouts/app.blade.php                — master layout
+├── serp/index.blade.php                 — search form page
+├── serp/results.blade.php               — results page
 routes/
-└── web.php                         — application routes
+└── web.php                              — application routes
 ```
 
 ---
